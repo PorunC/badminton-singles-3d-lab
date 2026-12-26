@@ -8298,7 +8298,8 @@ function events() {
 initLibrary();
 initSource();
 events();
-setLesson(8);
+const initId = +(new URLSearchParams(location.search).get('lesson') || 1);
+setLesson(course[initId] ? initId : 1);
 layout();
 new ResizeObserver(layout).observe($('stage'));
 window.addEventListener('resize', layout);
